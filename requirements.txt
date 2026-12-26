@@ -1,0 +1,10 @@
+# Python 3.11/3.12; official CPU wheels on Linux and Apple Silicon.
+mlflow-skinny==3.6.0
+SQLAlchemy==2.0.45
+alembic==1.17.2
+numpy==2.3.5
+scikit-learn==1.8.0
+fastapi==0.121.3
+pydantic==2.12.4
+uvicorn==0.38.0
+pandas==2.2.3
