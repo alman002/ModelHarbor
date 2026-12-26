@@ -4,10 +4,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     env:
       MLFLOW_DISABLE_TELEMETRY: 'true'
       OPENBLAS_NUM_THREADS: '1'

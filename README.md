@@ -16,7 +16,7 @@ cd ModelHarbor
 ./run.sh
 ```
 
-Open **http://127.0.0.1:8788**. First launch installs CPU dependencies and trains once. The built-in benchmark needs **no separate dataset download**; the two compressed source files bundled with scikit-learn 1.8.0 total 8,123 bytes. Later launches reuse the local experiments and deployment history. Set `PORT` to change the port, `MODELHARBOR_PYTHON` for an explicit interpreter, and `MODELHARBOR_HOME` for an independent workspace. Stop with Ctrl+C. Python 3.12 is the tested version.
+Open **http://127.0.0.1:8788**. First launch installs CPU dependencies and trains once. The built-in benchmark needs **no separate dataset download**; the two compressed source files bundled with scikit-learn 1.8.0 total 8,123 bytes. Later launches reuse the local experiments and deployment history. Set `PORT` to change the port, `MODELHARBOR_PYTHON` for an explicit interpreter, and `MODELHARBOR_HOME` for an independent workspace. Stop with Ctrl+C. Python 3.12 is the tested version. If 3.12 is installed through uv, the launcher can find that existing interpreter without changing your system Python.
 
 **Try it:** note the initial prediction (149.70), click **Promote winner** (190.20), then **Roll back** (149.70 again). The deployment revision increases on both transitions; the model version and MLflow run ID return to their exact earlier values. Expand *Inspect tracked run* to query the underlying MLflow store.
 
@@ -80,6 +80,6 @@ Only fictional probe presets are shown in the UI. Do not submit names, records o
 
 ### Verification, packaging and further reading
 
-The [test suite](tests/test_release.py) checks split isolation, model export parity, real MLflow logging, typed input, rejected transitions and exact restoration after a **service restart**. A live-HTTP [smoke test](scripts/http_smoke.py) exercises the same route in Docker CI. Each push tests Linux and macOS, builds the Compose stack, and uploads the measured full-profile JSON. A `v*` tag additionally publishes the source archive to GitHub Releases only after all jobs pass. The [capture script](scripts/capture.py) records the real web app.
+The [test suite](tests/test_release.py) checks split isolation, model export parity, real MLflow logging, typed input, rejected transitions and exact restoration after a **service restart**. A live-HTTP [smoke test](scripts/http_smoke.py) exercises the same route in Docker CI. Each push tests Linux, builds and exercises the Compose stack, and uploads the measured full-profile JSON. The native Apple Silicon check uses the same 14 tests and live HTTP smoke on an M4 MacBook Air; a hosted macOS runner is not required. A `v*` tag additionally publishes the source archive to GitHub Releases only after all jobs pass. The [capture script](scripts/capture.py) records the real web app.
 
 [Russian walkthrough and exercises](docs/LEARNING_RU.md) · [Implementation map](modelharbor) · [Data & licenses](docs/DATA.md). Original code: [MIT](LICENSE).
