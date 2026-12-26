@@ -1,8 +1,112 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#163c3b"><title>ModelHarbor • Release console</title><link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/main.js"></script></head>
-<body><header><div class="wrap nav"><div class="brand"><svg width="29" height="29" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 25 17 4v21zm17 0V1l17 24zm-18 3h36l-7 8H9z" fill="currentColor"/></svg> ModelHarbor</div><span class="system"><i></i>LOCAL WORKSPACE</span></div></header>
-<main class="wrap"><div class="hero"><div><div class="eyebrow">MODEL OPERATIONS <span>/</span> RELEASE CONTROL</div><h1>Deployment harbor<span>.</span></h1><p>Compare experiments, ship a model and trace every change.</p></div><div class="stamp"><b>MH</b><span>OPS • 01</span></div></div>
-<div class="metrics"><article><small>ACTIVE MODEL</small><strong id="active">…</strong><em id="revision">Fetching release</em></article><article><small>VALIDATION WINNER</small><strong id="winner">…</strong><em id="gain"></em></article><article><small>HOLDOUT MAE</small><strong id="test">…</strong><em id="hold-count"></em></article></div>
-<div class="bodygrid"><section class="panel"><div class="sectionhead"><div class="eyebrow">01 / EXPERIMENTS</div><span class="tag">MLflow</span></div><h2>Candidate comparison</h2><p>Validation MAE · shorter bars are better.</p><div id="rows"></div><p id="split" class="foot"></p><details><summary>Inspect tracked run</summary><label for="run">Run version</label><select id="run"></select><pre id="runbody"></pre></details></section>
-<section class="panel control"><div class="eyebrow">02 / DEPLOYMENT</div><h2>Release controls</h2><p>Promote the validation winner if it beats the active model by at least 1.0 MAE.</p><div class="buttons"><button id="promote">Promote winner</button><button class="outline" id="rollback">↶ Roll back</button></div><div class="line"></div><div class="sectionhead"><b>Inference probe</b><label for="probe" class="sr">Synthetic probe</label><select id="probe"><option value="a">Synthetic A</option><option value="b">Synthetic B</option><option value="zero">Zero vector</option></select></div><div class="result"><span id="prediction">…</span><small id="served"></small></div><small class="hint">Synthetic inputs only. No clinical use.</small></section></div>
-<section class="panel activity"><div class="sectionhead"><div><div class="eyebrow">03 / AUDIT TRAIL</div><h2>Deployment ledger</h2></div><span class="tag">SQLite</span></div><div id="events"></div></section><p id="feedback" role="status" aria-live="polite"></p></main><footer class="wrap">ModelHarbor &nbsp;/&nbsp; local-first numerical benchmark <a href="/docs">API reference</a></footer></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#163c3b" />
+    <title>ModelHarbor • Release console</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script defer src="/assets/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <svg width="29" height="29" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M3 25 17 4v21zm17 0V1l17 24zm-18 3h36l-7 8H9z"
+              fill="currentColor"
+            />
+          </svg>
+          ModelHarbor
+        </div>
+        <span class="system"><i></i>LOCAL WORKSPACE</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">
+            MODEL OPERATIONS <span>/</span> RELEASE CONTROL
+          </div>
+          <h1>Deployment harbor<span>.</span></h1>
+          <p>Compare experiments, ship a model and trace every change.</p>
+        </div>
+        <div class="stamp"><b>MH</b><span>OPS • 01</span></div>
+      </div>
+      <div class="metrics">
+        <article>
+          <small>ACTIVE MODEL</small><strong id="active">…</strong
+          ><em id="revision">Fetching release</em>
+        </article>
+        <article>
+          <small>VALIDATION WINNER</small><strong id="winner">…</strong
+          ><em id="gain"></em>
+        </article>
+        <article>
+          <small>HOLDOUT MAE</small><strong id="test">…</strong
+          ><em id="hold-count"></em>
+        </article>
+      </div>
+      <div class="bodygrid">
+        <section class="panel">
+          <div class="sectionhead">
+            <div class="eyebrow">01 / EXPERIMENTS</div>
+            <span class="tag">MLflow</span>
+          </div>
+          <h2>Candidate comparison</h2>
+          <p>Validation MAE · shorter bars are better.</p>
+          <div id="rows"></div>
+          <p id="split" class="foot"></p>
+          <details>
+            <summary>Inspect tracked run</summary>
+            <label for="run">Run version</label
+            ><select id="run"></select>
+            <pre id="runbody"></pre>
+          </details>
+        </section>
+        <section class="panel control">
+          <div class="eyebrow">02 / DEPLOYMENT</div>
+          <h2>Release controls</h2>
+          <p>
+            Promote the validation winner if it beats the active model by at
+            least 1.0 MAE.
+          </p>
+          <div class="buttons">
+            <button id="promote">Promote winner</button
+            ><button class="outline" id="rollback">↶ Roll back</button>
+          </div>
+          <div class="line"></div>
+          <div class="sectionhead">
+            <b>Inference probe</b
+            ><label for="probe" class="sr">Synthetic probe</label
+            ><select id="probe">
+              <option value="a">Synthetic A</option>
+              <option value="b">Synthetic B</option>
+              <option value="zero">Zero vector</option>
+            </select>
+          </div>
+          <div class="result">
+            <span id="prediction">…</span><small id="served"></small>
+          </div>
+          <small class="hint">Synthetic inputs only. No clinical use.</small>
+        </section>
+      </div>
+      <section class="panel activity">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">03 / AUDIT TRAIL</div>
+            <h2>Deployment ledger</h2>
+          </div>
+          <span class="tag">SQLite</span>
+        </div>
+        <div id="events"></div>
+      </section>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </main>
+    <footer class="wrap">
+      ModelHarbor &nbsp;/&nbsp; local-first numerical benchmark
+      <a href="/docs">API reference</a>
+    </footer>
+  </body>
+</html>
